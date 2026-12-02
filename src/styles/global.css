@@ -324,54 +324,97 @@ h1{font-weight:700;letter-spacing:-.015em;line-height:.98;text-transform:upperca
 
 /* ABOUT — testo a sinistra, foto a destra; sotto la card "Cosa cerco" */
 .intro{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,420px);gap:var(--poster-gap);align-items:center;
-  padding:clamp(28px,5vh,56px) 0 clamp(28px,4vh,44px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:var(--poster-gap);align-items:center;
+  padding:clamp(36px,6vh,64px) clamp(18px,4.5vw,64px) clamp(40px,6vh,64px) 0;
 }
 .name{
-  font-size:clamp(52px,8.4vw,96px);line-height:.92;font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(52px,8.4vw,96px);line-height:.9;font-weight:800;letter-spacing:-.03em;
   text-transform:uppercase;text-wrap:balance;
 }
 .role{
   margin-top:clamp(14px,1.6vw,20px);
-  font-size:clamp(16px,1.6vw,21px);line-height:1.3;font-weight:700;letter-spacing:-.005em;
+  font-size:clamp(16px,1.6vw,22px);line-height:1.35;font-weight:700;letter-spacing:-.005em;
 }
-.intro-rule{display:block;width:clamp(140px,16vw,236px);height:4px;background:var(--tinta);margin:clamp(22px,2.6vw,32px) 0}
-.lede{font-size:clamp(16px,1.35vw,18px);line-height:1.55;font-weight:500;max-width:46ch;color:var(--tinta-2)}
-.portrait{margin:0;justify-self:end;width:100%}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:1122/1402;object-fit:cover}
+/* separatori: punti rossi, disegnati e non digitati */
+.role i{
+  display:inline-block;width:.3em;height:.3em;border-radius:50%;background:hsl(var(--primary));
+  margin:0 .55em;vertical-align:.22em;
+}
+.intro-rule{display:block;width:clamp(120px,13vw,172px);height:5px;background:var(--tinta);margin:clamp(22px,2.6vw,32px) 0}
+.lede{font-size:clamp(16px,1.35vw,18px);line-height:1.55;font-weight:400;max-width:58ch;color:var(--tinta-2)}
+.lede strong{font-weight:700;color:var(--tinta)}
 
-/* COSA CERCO — card invertita: chiara sul fondo notte, ruoli in grande,
-   un'uscita diretta verso i contatti */
+/* tre aree: contorno chiaro, icona rossa */
+.areas{list-style:none;display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:clamp(24px,3vw,34px)}
+.areas li{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:9px 20px 9px 16px;border:1.5px solid hsl(var(--foreground) / .85);border-radius:999px;
+  font-size:15px;font-weight:600;letter-spacing:.005em;
+}
+.areas svg{width:22px;height:22px;flex:none;fill:none;stroke:hsl(var(--primary));stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* foto: blocco rosso sfalsato in alto a destra, cornice in basso a sinistra */
+.portrait{position:relative;margin:0;justify-self:end;width:100%;isolation:isolate}
+.portrait::before{
+  content:"";position:absolute;z-index:-1;top:-7.5%;right:-12%;width:72%;height:52%;
+  background:hsl(var(--primary));
+}
+.portrait::after{
+  content:"";position:absolute;z-index:-1;left:-14%;top:16%;bottom:-2%;width:50%;
+  border:2px solid hsl(var(--foreground) / .9);
+}
+.portrait img{
+  display:block;width:100%;height:auto;aspect-ratio:1122/1402;object-fit:cover;
+  background:hsl(210 12% 90%);
+}
+
+/* COSA CERCO — card invertita: chiara sul fondo notte, ruoli numerati */
 .seek{
-  background:var(--tinta);color:var(--paper);
+  background:hsl(214 30% 92%);color:var(--paper);
   margin:0 calc(-1 * clamp(14px,2vw,28px));
-  padding:clamp(28px,4vw,52px) clamp(20px,3.6vw,52px) clamp(30px,4.2vw,56px);
+  padding:clamp(28px,3.4vw,44px) clamp(20px,3.6vw,52px) clamp(30px,4vw,48px);
 }
 .poster .seek-label{color:var(--paper)}
 .seek ::selection{background:var(--paper);color:var(--tinta)}
 .seek :focus-visible{outline-color:var(--paper)}
 .seek-roles{
-  list-style:none;margin:clamp(16px,2vw,24px) 0 0;padding:0;
-  font-size:clamp(26px,3.9vw,50px);line-height:1.04;font-weight:800;letter-spacing:-.025em;
-  text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;
+  list-style:none;margin:clamp(8px,1.2vw,14px) 0 0;padding:0;
+  font-size:clamp(24px,3.3vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.025em;
+  text-transform:uppercase;
 }
-.seek-roles li + li{margin-top:.08em}
+.seek-roles li{
+  display:grid;grid-template-columns:clamp(48px,5.6vw,78px) minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:clamp(12px,1.4vw,18px) 0;border-bottom:2px solid var(--paper);
+}
+.seek-roles li > span:nth-child(2){overflow-wrap:anywhere;text-wrap:balance}
+.seek-n{color:hsl(var(--primary));font-size:.66em;font-variant-numeric:tabular-nums;letter-spacing:0}
+.seek-arr{width:clamp(26px,2.6vw,36px);height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+.seek-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;
+  margin-top:clamp(26px,3vw,40px);
+}
 .seek-text{
-  max-width:64ch;margin-top:clamp(18px,2.4vw,28px);
-  font-size:clamp(16px,1.35vw,18px);line-height:1.55;color:hsl(var(--background) / .78);
+  flex:1 1 380px;max-width:72ch;
+  font-size:clamp(15px,1.2vw,16px);line-height:1.6;color:hsl(var(--background) / .8);
 }
-.seek-cta{
-  display:inline-flex;align-items:center;gap:12px;margin-top:clamp(22px,2.8vw,32px);
-  padding:13px 18px;border:2px solid var(--paper);color:var(--paper);text-decoration:none;
-  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+.seek-actions{display:flex;flex-wrap:wrap;gap:14px 24px}
+.seek-btn{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:14px 22px;border:2px solid var(--paper);color:var(--paper);text-decoration:none;
+  font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
   transition:background-color .2s,color .2s;
 }
-.seek-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square;transition:transform .35s var(--ease-out)}
-.seek-cta:hover,.seek-cta:focus-visible{background:var(--paper);color:var(--tinta)}
-.seek-cta:hover svg,.seek-cta:focus-visible svg{transform:translateX(4px)}
-.seek-cta:focus-visible{outline-offset:3px}
+.seek-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;transition:transform .35s var(--ease-out)}
+.seek-btn:hover,.seek-btn:focus-visible{background:var(--paper);color:hsl(214 30% 92%)}
+.seek-btn:hover svg,.seek-btn:focus-visible svg{transform:translateX(4px)}
+.seek-btn:focus-visible{outline-offset:3px}
 
-/* red state mark: the one place red appears on the sheet */
+/* sotto i 600px i tre ambiti vanno a capo uno per riga: niente punto orfano a fine riga */
+@media (max-width:600px){
+  .role i{display:block;width:0;height:0;margin:0}
+}
+
+/* red state mark */
 .seek-label::before{
   content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;
   background:hsl(var(--primary));margin-right:.6em;vertical-align:.02em;
@@ -631,9 +674,12 @@ body:not([data-route="home"]) .scroll-btn:hover{color:var(--accent)}
 body:not([data-route="home"]) #progress{background:hsl(var(--primary));opacity:1}
 
 @media (max-width:900px){
-  .intro{grid-template-columns:minmax(0,1fr);align-items:start}
-  .portrait{justify-self:start;max-width:420px}
-  .seek-roles li + li{margin-top:.38em}
+  .intro{grid-template-columns:minmax(0,1fr);align-items:start;padding-right:0}
+  .portrait{justify-self:start;max-width:min(300px,70vw);margin:clamp(20px,5vw,32px) 0 8px clamp(36px,12vw,48px)}
+  .seek-foot{flex-direction:column;align-items:stretch}
+  .seek-text{flex:none}
+  .seek-actions{flex-direction:column}
+  .seek-btn{justify-content:center}
   .row{grid-template-columns:minmax(0,1fr);gap:10px}
   .channels a{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
   .ch-name{grid-column:1/-1}

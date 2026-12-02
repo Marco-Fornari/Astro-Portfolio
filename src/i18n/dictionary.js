@@ -10,16 +10,19 @@ export const I18N = {
 
     /* ABOUT */
     "about.kicker": "01 / CHI SONO",
-    "about.role": "Cybersecurity · IT Infrastructure · Software Development",
+    "about.role": "Cybersecurity<i></i>IT Infrastructure<i></i>Software Development",
     "about.lede":
-      "Diplomato ITS in Industrial Software Development con 110 e lode. Unisco competenze di sicurezza informatica, sviluppo software e intelligenza artificiale.",
+      "Diplomato ITS in Industrial Software Development con <strong>110 e lode</strong>. Unisco competenze di sviluppo software, <strong>sicurezza informatica</strong> e <strong>intelligenza artificiale</strong> per realizzare soluzioni digitali sicure ed efficienti.",
+    "about.tag1": "Sviluppo",
+    "about.tag2": "Cybersecurity",
+    "about.tag3": "Infrastrutture IT",
     "about.goal": "Cosa cerco",
     "about.role1": "Cybersecurity Specialist",
     "about.role2": "Cybersecurity Analyst",
     "about.role3": "Network &amp; System Administrator",
     "about.goalText":
-      "Sono attivamente alla ricerca di opportunità professionali nella sicurezza informatica e nella gestione delle infrastrutture IT.",
-    "about.goalCta": "Parliamone",
+      "Cerco attivamente opportunità professionali nella sicurezza informatica e nella gestione delle infrastrutture IT, valorizzando il mio background nello sviluppo software.",
+    "about.goalCta": "Contattami",
 
     /* EXPERIENCE */
     "xp.kicker": "02 / ESPERIENZA — STORIA DI SISTEMA",
@@ -106,16 +109,19 @@ export const I18N = {
 
     /* ABOUT */
     "about.kicker": "01 / ABOUT",
-    "about.role": "Cybersecurity · IT Infrastructure · Software Development",
+    "about.role": "Cybersecurity<i></i>IT Infrastructure<i></i>Software Development",
     "about.lede":
-      "ITS graduate in Industrial Software Development with 110/110 cum laude. I combine cybersecurity, software development and artificial intelligence.",
+      "ITS graduate in Industrial Software Development with <strong>110/110 cum laude</strong>. I bring together software development, <strong>cybersecurity</strong> and <strong>artificial intelligence</strong> to build digital solutions that are secure and efficient.",
+    "about.tag1": "Development",
+    "about.tag2": "Cybersecurity",
+    "about.tag3": "IT Infrastructure",
     "about.goal": "Looking for",
     "about.role1": "Cybersecurity Specialist",
     "about.role2": "Cybersecurity Analyst",
     "about.role3": "Network &amp; System Administrator",
     "about.goalText":
-      "I'm actively looking for professional opportunities in cybersecurity and IT infrastructure management.",
-    "about.goalCta": "Let's talk",
+      "I'm actively looking for professional opportunities in cybersecurity and IT infrastructure management, building on my background in software development.",
+    "about.goalCta": "Contact me",
 
     /* EXPERIENCE */
     "xp.kicker": "02 / EXPERIENCE — SYSTEM HISTORY",
