@@ -338,7 +338,7 @@ h1{font-weight:700;letter-spacing:-.015em;line-height:.98;text-transform:upperca
 .intro-rule{display:block;width:clamp(140px,16vw,236px);height:4px;background:var(--tinta);margin:clamp(22px,2.6vw,32px) 0}
 .lede{font-size:clamp(16px,1.35vw,18px);line-height:1.55;font-weight:500;max-width:46ch;color:var(--tinta-2)}
 .portrait{margin:0;justify-self:end;width:100%}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:1122/1402;object-fit:cover;background:#fff}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:1122/1402;object-fit:cover}
 
 /* COSA CERCO — card invertita: chiara sul fondo notte, ruoli in grande,
    un'uscita diretta verso i contatti */
