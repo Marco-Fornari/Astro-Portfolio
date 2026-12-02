@@ -322,43 +322,43 @@ h1{font-weight:700;letter-spacing:-.015em;line-height:.98;text-transform:upperca
 .run-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px}
 .body .run{margin-top:0}
 
-/* ABOUT */
+/* ABOUT — testo a sinistra, foto a destra; sotto la card "Cosa cerco" */
 .intro{
-  display:grid;grid-template-columns:1fr minmax(0,38ch);gap:var(--poster-gap);align-items:end;
-  padding:clamp(40px,8vh,88px) 0 clamp(32px,5vh,56px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,420px);gap:var(--poster-gap);align-items:center;
+  padding:clamp(28px,5vh,56px) 0 clamp(28px,4vh,44px);
 }
 .name{
-  font-size:clamp(52px,9.2vw,96px);line-height:.92;font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(52px,8.4vw,96px);line-height:.92;font-weight:800;letter-spacing:-.03em;
   text-transform:uppercase;text-wrap:balance;
 }
-.lede{font-size:clamp(17px,1.7vw,22px);line-height:1.35;font-weight:600;max-width:34ch}
-.prose p{max-width:62ch;font-size:clamp(16px,1.3vw,17.5px);line-height:1.55;margin-bottom:1em}
-.prose p:last-child{margin-bottom:0}
-.prose p:first-child{font-size:clamp(19px,1.8vw,23px);line-height:1.4;font-weight:500}
-.prose strong{font-weight:800;background:var(--tinta);color:var(--paper);padding:0 .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-/* COSA CERCO — la riga "selezionata" di About: invertita come il job attuale,
-   ruoli in grande, un'uscita diretta verso i contatti */
-.row.seek{
+.role{
+  margin-top:clamp(14px,1.6vw,20px);
+  font-size:clamp(16px,1.6vw,21px);line-height:1.3;font-weight:700;letter-spacing:-.005em;
+}
+.intro-rule{display:block;width:clamp(140px,16vw,236px);height:4px;background:var(--tinta);margin:clamp(22px,2.6vw,32px) 0}
+.lede{font-size:clamp(16px,1.35vw,18px);line-height:1.55;font-weight:500;max-width:46ch;color:var(--tinta-2)}
+.portrait{margin:0;justify-self:end;width:100%}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:1122/1402;object-fit:cover;background:#fff}
+
+/* COSA CERCO — card invertita: chiara sul fondo notte, ruoli in grande,
+   un'uscita diretta verso i contatti */
+.seek{
   background:var(--tinta);color:var(--paper);
   margin:0 calc(-1 * clamp(14px,2vw,28px));
-  padding:clamp(30px,4.6vw,60px) clamp(14px,2vw,28px);
-  border-bottom-color:var(--tinta);
+  padding:clamp(28px,4vw,52px) clamp(20px,3.6vw,52px) clamp(30px,4.2vw,56px);
 }
-.poster .row.seek > h3{color:var(--paper)}
+.poster .seek-label{color:var(--paper)}
 .seek ::selection{background:var(--paper);color:var(--tinta)}
 .seek :focus-visible{outline-color:var(--paper)}
 .seek-roles{
-  font-size:clamp(30px,5.2vw,68px);line-height:1;font-weight:800;letter-spacing:-.03em;
+  list-style:none;margin:clamp(16px,2vw,24px) 0 0;padding:0;
+  font-size:clamp(26px,3.9vw,50px);line-height:1.04;font-weight:800;letter-spacing:-.025em;
   text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;
 }
-.seek-roles > span{display:block}
-.seek-roles .seek-or{
-  margin:clamp(10px,1.1vw,16px) 0;font-family:var(--mono);font-size:max(12px,.24em);font-weight:700;line-height:1;
-  letter-spacing:.2em;color:hsl(var(--background) / .62);
-}
+.seek-roles li + li{margin-top:.08em}
 .seek-text{
-  max-width:60ch;margin-top:clamp(20px,2.6vw,32px);
-  font-size:clamp(16px,1.35vw,18px);line-height:1.55;color:hsl(var(--background) / .82);
+  max-width:64ch;margin-top:clamp(18px,2.4vw,28px);
+  font-size:clamp(16px,1.35vw,18px);line-height:1.55;color:hsl(var(--background) / .78);
 }
 .seek-cta{
   display:inline-flex;align-items:center;gap:12px;margin-top:clamp(22px,2.8vw,32px);
@@ -372,7 +372,7 @@ h1{font-weight:700;letter-spacing:-.015em;line-height:.98;text-transform:upperca
 .seek-cta:focus-visible{outline-offset:3px}
 
 /* red state mark: the one place red appears on the sheet */
-.row.seek > h3::before{
+.seek-label::before{
   content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;
   background:hsl(var(--primary));margin-right:.6em;vertical-align:.02em;
 }
@@ -632,10 +632,12 @@ body:not([data-route="home"]) #progress{background:hsl(var(--primary));opacity:1
 
 @media (max-width:900px){
   .intro{grid-template-columns:minmax(0,1fr);align-items:start}
+  .portrait{justify-self:start;max-width:420px}
+  .seek-roles li + li{margin-top:.38em}
   .row{grid-template-columns:minmax(0,1fr);gap:10px}
   .channels a{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
   .ch-name{grid-column:1/-1}
-  .row.seek{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
+  .seek{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
   .stops{flex-direction:column;gap:0;padding-left:0}
   .stops span{flex:none;padding:0 0 22px clamp(36px,10vw,48px);font-size:clamp(28px,9vw,40px)}
   .stops span::before{top:.1em}

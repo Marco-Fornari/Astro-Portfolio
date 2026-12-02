@@ -10,17 +10,15 @@ export const I18N = {
 
     /* ABOUT */
     "about.kicker": "01 / CHI SONO",
-    "about.lede": "Sviluppo software<br>e studio come difendere reti e sistemi.",
-    "about.profile": "Profilo",
-    "about.p1":
-      "Ciao, sono Marco: <strong>developer junior</strong> con una passione per reti, sistemi e sicurezza informatica.",
-    "about.p2":
-      "Mi sono diplomato all'ITS in Industrial Software Development con 110 e lode. Nel 2026 ho sviluppato Overguard, una piattaforma anti-phishing per PMI: il primo progetto in cui ho unito sviluppo e sicurezza.",
+    "about.role": "Cybersecurity · IT Infrastructure · Software Development",
+    "about.lede":
+      "Diplomato ITS in Industrial Software Development con 110 e lode. Unisco competenze di sicurezza informatica, sviluppo software e intelligenza artificiale.",
     "about.goal": "Cosa cerco",
-    "about.goalRoles":
-      "<span>Sistemista di rete</span><span class=\"seek-or\">oppure</span><span>Cybersecurity analyst</span>",
+    "about.role1": "Cybersecurity Specialist",
+    "about.role2": "Cybersecurity Analyst",
+    "about.role3": "Network &amp; System Administrator",
     "about.goalText":
-      "Oggi sono sviluppatore e voglio crescere in questa direzione, in un team dove le mie basi da developer siano utili e dove possa imparare sul campo. Nel frattempo preparo la certificazione CEH.",
+      "Sono attivamente alla ricerca di opportunità professionali nella sicurezza informatica e nella gestione delle infrastrutture IT.",
     "about.goalCta": "Parliamone",
 
     /* EXPERIENCE */
@@ -105,17 +103,15 @@ export const I18N = {
 
     /* ABOUT */
     "about.kicker": "01 / ABOUT",
-    "about.lede": "I build software<br>and study how to defend networks and systems.",
-    "about.profile": "Profile",
-    "about.p1":
-      "Hi, I'm Marco: a <strong>junior developer</strong> with a passion for networks, systems and cybersecurity.",
-    "about.p2":
-      "I graduated from ITS in Industrial Software Development with 110/110 cum laude. In 2026 I built Overguard, an anti-phishing platform for small businesses: the first project where I brought development and security together.",
+    "about.role": "Cybersecurity · IT Infrastructure · Software Development",
+    "about.lede":
+      "ITS graduate in Industrial Software Development with 110/110 cum laude. I combine cybersecurity, software development and artificial intelligence.",
     "about.goal": "Looking for",
-    "about.goalRoles":
-      "<span>Network &amp; systems administrator</span><span class=\"seek-or\">or</span><span>Cybersecurity analyst</span>",
+    "about.role1": "Cybersecurity Specialist",
+    "about.role2": "Cybersecurity Analyst",
+    "about.role3": "Network &amp; System Administrator",
     "about.goalText":
-      "Today I'm a developer and I want to grow in this direction, in a team where my development background helps and I can learn on the job. Meanwhile, I'm preparing for the CEH certification.",
+      "I'm actively looking for professional opportunities in cybersecurity and IT infrastructure management.",
     "about.goalCta": "Let's talk",
 
     /* EXPERIENCE */
