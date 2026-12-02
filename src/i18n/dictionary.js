@@ -63,6 +63,9 @@ export const I18N = {
 
     /* EDUCATION */
     "edu.title": "Formazione &amp; Certificazioni",
+    "edu.e6.when": "IN CORSO — 2026",
+    "edu.e6.org": "Ingegneria Informatica (L-8)",
+    "edu.e6.desc": "Laurea triennale online in Ingegneria Informatica.",
     "edu.e4.when": "IN CORSO — 2026",
     "edu.e4.desc":
       "Preparazione in corso: ethical hacking, vulnerabilità, sicurezza di reti e sistemi.",
@@ -156,6 +159,9 @@ export const I18N = {
 
     /* EDUCATION */
     "edu.title": "Education &amp; Certifications",
+    "edu.e6.when": "IN PROGRESS — 2026",
+    "edu.e6.org": "Computer Engineering (L-8)",
+    "edu.e6.desc": "Online bachelor's degree in Computer Engineering.",
     "edu.e4.when": "IN PROGRESS — 2026",
     "edu.e4.desc":
       "Currently preparing: ethical hacking, vulnerabilities, network and system security.",
