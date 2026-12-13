@@ -86,7 +86,6 @@ export const I18N = {
     /* SKILLS */
     "skills.kicker": "03 / COMPETENZE — STACK",
     "skills.headline": "Gli strumenti con cui<br><em>analizzo e difendo.</em>",
-    "skills.count": "strumenti",
     "skills.logs": "Monitoraggio e analisi dei log",
     "skills.logs.kw":
       "Analisi dei log con Python · Fondamenti di SIEM e IDS · Rilevamento brute force · Triage ed escalation",
@@ -197,7 +196,6 @@ export const I18N = {
     /* SKILLS */
     "skills.kicker": "03 / SKILLS — STACK",
     "skills.headline": "The tools I use<br><em>to analyze and defend.</em>",
-    "skills.count": "tools",
     "skills.logs": "Monitoring &amp; log analysis",
     "skills.logs.kw":
       "Log analysis with Python · SIEM &amp; IDS fundamentals · Brute-force detection · Triage &amp; escalation",

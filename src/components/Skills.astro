@@ -37,7 +37,6 @@ const LABELS = {
           <div class="stk-label">
             <p class="stk-idx">{`${String(a + 1).padStart(2, '0')} / ${String(AREAS.length).padStart(2, '0')}`}</p>
             <h3 id={`stk-${area.id}`} data-i18n={`skills.${area.id}`}>{LABELS[area.id].title}</h3>
-            <p class="stk-count"><span>{area.items.length}</span> <span data-i18n="skills.count">tools</span></p>
           </div>
           <div class="stk-body">
             <ul class="stk-grid">

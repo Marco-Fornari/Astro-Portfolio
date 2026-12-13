@@ -4,8 +4,6 @@
    Ogni voce: name (sempre uguale in IT/EN), icon (file in
    src/icons/skills/<icon>.svg) oppure mono (sigla, se manca
    un logo), ctx = dove/come l'ho usata, mostrato nello zoom.
-   Il contatore del gruppo conta le voci qui sotto: resta
-   sempre allineato a quello che si vede.
    Titoli e parole chiave dei gruppi: src/i18n/dictionary.js
    (skills.<id> e skills.<id>.kw).
    ========================================================= */
