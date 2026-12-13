@@ -36,7 +36,7 @@ export const I18N = {
       "Ho sviluppato Overguard, una piattaforma che aiuta le PMI a riconoscere email di phishing e tentativi di frode (Business Email Compromise). È stato anche il mio progetto di tesi ITS.",
     "xp.j1.points":
       "<li>Analisi automatica di header, mittente, dominio e link delle email, con estrazione degli indicatori di compromissione (IoC).</li>" +
-      "<li>Punteggio di rischio basato su 5 fonti di threat intelligence (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing), con cache e fallback quando una fonte non risponde.</li>" +
+      "<li>Punteggio di rischio basato su 6 fonti di threat intelligence (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing, WHOIS), con cache e fallback quando una fonte non risponde.</li>" +
       "<li>Modulo DLP che controlla i contenuti sensibili nelle email in uscita.</li>" +
       "<li>Backend .NET 10 con API REST protette da JWT, PostgreSQL e deploy Docker su Linux; estensioni per Chrome e Thunderbird collegate al backend.</li>",
     "xp.j1.learn":
@@ -85,17 +85,29 @@ export const I18N = {
 
     /* SKILLS */
     "skills.kicker": "03 / COMPETENZE — STACK",
-    "skills.headline": "Lo stack con cui<br><em>costruisco e difendo.</em>",
+    "skills.headline": "Gli strumenti con cui<br><em>analizzo e difendo.</em>",
     "skills.count": "strumenti",
-    "skills.dev": "Software Developer",
+    "skills.logs": "Monitoraggio e analisi dei log",
+    "skills.logs.kw":
+      "Analisi dei log con Python · Fondamenti di SIEM e IDS · Rilevamento brute force · Triage ed escalation",
+    "skills.email": "Email security e threat intelligence",
+    "skills.email.kw":
+      "Rilevamento phishing &amp; BEC · Header SMTP · SPF, DKIM, DMARC · Correlazione IoC · Risk scoring · DLP",
+    "skills.infra": "Sistemi, reti e cloud",
+    "skills.infra.kw":
+      "TCP/IP · DNS · HTTP/HTTPS · Active Directory (AD DS) · Utenti, gruppi e permessi",
+    "skills.appsec": "Sicurezza applicativa",
+    "skills.appsec.kw":
+      "DAST · SAST · SCA · Hardening HTTP (CSP, HSTS) · JWT",
+    "skills.risk": "Rischio e conformità",
+    "skills.risk.kw":
+      "Risk assessment · NIST Cybersecurity Framework · CIS Controls · GDPR",
+    "skills.ai": "AI usata con giudizio",
+    "skills.ai.kw":
+      "Sviluppo assistito dall'AI · Prompt engineering · LLM in locale · Revisione critica degli output · Più LLM scelti per compito",
+    "skills.dev": "Sviluppo e automazione",
     "skills.dev.kw":
       "Clean Architecture · API REST · JWT · Estensioni browser · Automazione via API",
-    "skills.ai": "Intelligenza artificiale",
-    "skills.ai.kw":
-      "Sviluppo assistito da AI · Prompt engineering · LLM in locale · Revisione critica del codice generato",
-    "skills.cyber": "Cybersecurity",
-    "skills.cyber.kw":
-      "Rilevamento phishing &amp; BEC · Threat intelligence · Correlazione IoC · Risk scoring · DLP · Hardening HTTP · SAST / SCA · Analisi dei log · SIEM · IDS · Risk assessment · GDPR",
 
     /* CONTACT */
     "contact.kicker": "04 / CONTATTI",
@@ -135,7 +147,7 @@ export const I18N = {
       "I built Overguard, a platform that helps small businesses spot phishing emails and Business Email Compromise fraud. It was also my ITS thesis project.",
     "xp.j1.points":
       "<li>Automated analysis of email headers, sender, domain and links, with extraction of indicators of compromise (IoCs).</li>" +
-      "<li>Risk scoring across 5 threat intelligence sources (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing), with caching and fallback when a source doesn't respond.</li>" +
+      "<li>Risk scoring across 6 threat intelligence sources (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing, WHOIS), with caching and fallback when a source doesn't respond.</li>" +
       "<li>DLP module that checks outgoing emails for sensitive content.</li>" +
       "<li>.NET 10 backend with JWT-secured REST APIs, PostgreSQL and Docker deployment on Linux; Chrome and Thunderbird extensions connected to the backend.</li>",
     "xp.j1.learn":
@@ -184,17 +196,29 @@ export const I18N = {
 
     /* SKILLS */
     "skills.kicker": "03 / SKILLS — STACK",
-    "skills.headline": "The stack I use<br><em>to build and defend.</em>",
+    "skills.headline": "The tools I use<br><em>to analyze and defend.</em>",
     "skills.count": "tools",
-    "skills.dev": "Software Developer",
+    "skills.logs": "Monitoring &amp; log analysis",
+    "skills.logs.kw":
+      "Log analysis with Python · SIEM &amp; IDS fundamentals · Brute-force detection · Triage &amp; escalation",
+    "skills.email": "Email security &amp; threat intelligence",
+    "skills.email.kw":
+      "Phishing &amp; BEC detection · SMTP headers · SPF, DKIM, DMARC · IoC correlation · Risk scoring · DLP",
+    "skills.infra": "Systems, networks &amp; cloud",
+    "skills.infra.kw":
+      "TCP/IP · DNS · HTTP/HTTPS · Active Directory (AD DS) · Users, groups &amp; permissions",
+    "skills.appsec": "Application security",
+    "skills.appsec.kw":
+      "DAST · SAST · SCA · HTTP hardening (CSP, HSTS) · JWT",
+    "skills.risk": "Risk &amp; compliance",
+    "skills.risk.kw":
+      "Risk assessment · NIST Cybersecurity Framework · CIS Controls · GDPR",
+    "skills.ai": "AI, used with judgment",
+    "skills.ai.kw":
+      "AI-assisted development · Prompt engineering · Local LLMs · Critical review of outputs · The right LLM for each task",
+    "skills.dev": "Development &amp; automation",
     "skills.dev.kw":
       "Clean Architecture · REST API · JWT · Browser extensions · API automation",
-    "skills.ai": "Artificial intelligence",
-    "skills.ai.kw":
-      "AI-assisted development · Prompt engineering · Local LLMs · Critical review of generated code",
-    "skills.cyber": "Cybersecurity",
-    "skills.cyber.kw":
-      "Phishing &amp; BEC detection · Threat intelligence · IoC correlation · Risk scoring · DLP · HTTP hardening · SAST / SCA · Log analysis · SIEM · IDS · Risk assessment · GDPR",
 
     /* CONTACT */
     "contact.kicker": "04 / CONTACT",

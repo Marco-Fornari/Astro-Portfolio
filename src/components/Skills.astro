@@ -1,5 +1,5 @@
 ---
-// Skills — lo stack in tre macro aree, icone a colori; un clic ingrandisce (src/scripts/skills.js)
+// Skills — sette gruppi, prima la sicurezza, icone a colori; un clic ingrandisce (src/scripts/skills.js)
 // Icone self-hosted e inlinate al build: nessuna richiesta esterna, la CSP resta invariata.
 // Fonti: Devicon (MIT, vedi src/icons/skills/LICENSE-devicon) e Simple Icons (CC0).
 import { AREAS } from '../data/skills.js';
@@ -15,9 +15,13 @@ const icon = (name) => {
 
 // testi di default (EN): l'i18n li sostituisce al caricamento
 const LABELS = {
-  dev: { title: 'Software Developer', kw: 'Clean Architecture · REST API · JWT · Browser extensions · API automation' },
-  ai: { title: 'Artificial intelligence', kw: 'AI-assisted development · Prompt engineering · Local LLMs · Critical review of generated code' },
-  cyber: { title: 'Cybersecurity', kw: 'Phishing &amp; BEC detection · Threat intelligence · IoC correlation · Risk scoring · DLP · HTTP hardening · SAST / SCA · Log analysis · SIEM · IDS · Risk assessment · GDPR' },
+  logs: { title: 'Monitoring & log analysis', kw: 'Log analysis with Python · SIEM &amp; IDS fundamentals · Brute-force detection · Triage &amp; escalation' },
+  email: { title: 'Email security & threat intelligence', kw: 'Phishing &amp; BEC detection · SMTP headers · SPF, DKIM, DMARC · IoC correlation · Risk scoring · DLP' },
+  infra: { title: 'Systems, networks & cloud', kw: 'TCP/IP · DNS · HTTP/HTTPS · Active Directory (AD DS) · Users, groups &amp; permissions' },
+  appsec: { title: 'Application security', kw: 'DAST · SAST · SCA · HTTP hardening (CSP, HSTS) · JWT' },
+  risk: { title: 'Risk & compliance', kw: 'Risk assessment · NIST Cybersecurity Framework · CIS Controls · GDPR' },
+  ai: { title: 'AI, used with judgment', kw: 'AI-assisted development · Prompt engineering · Local LLMs · Critical review of outputs · The right LLM for each task' },
+  dev: { title: 'Development & automation', kw: 'Clean Architecture · REST API · JWT · Browser extensions · API automation' },
 };
 ---
 <section id="skills" class="poster" aria-label="Skills">
