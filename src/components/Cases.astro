@@ -1,0 +1,84 @@
+---
+// Casi di analisi — card verticali affiancate, scorrevoli in orizzontale.
+// Fronte: etichetta, titolo corto e un mockup del lavoro nella metà bassa.
+// Un clic gira la card: sul retro il caso raccontato da analista
+// (obiettivo, cosa ho fatto, cosa ho trovato, strumenti, tecnica MITRE).
+// Scroll nativo con scroll-snap; src/scripts/cases.js aggiunge frecce
+// e la rotazione. Testi di default in inglese: i18n.js li sostituisce.
+import { CASES } from '../data/cases.js';
+import CaseVisual from './CaseVisual.astro';
+const n = CASES.length;
+const pad = (i) => String(i).padStart(2, '0');
+---
+<section id="cases" class="poster" aria-label="Analysis cases">
+  <div class="band"><p class="band-label" data-i18n="cases.kicker">03 ANALYSIS CASES</p></div>
+  <div class="sheet">
+    <div class="cs-intro">
+      <h2 class="stk-head" data-i18n="cases.headline">Labs and <em>projects.</em></h2>
+      <div class="cs-ctrl">
+        <div class="cs-arrows">
+          <button class="cs-arrow" type="button" data-step="-1" aria-label="Previous case" data-i18n-label="cases.prev" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button class="cs-arrow" type="button" data-step="1" aria-label="Next case" data-i18n-label="cases.next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-track" data-cases tabindex="0" role="region" aria-roledescription="carousel"
+      aria-label="Analysis cases" data-i18n-label="cases.region">
+      {CASES.map((c, i) => (
+        <article class={`cs-card cs-card--${c.id}`} id={`case-${c.id}`} role="group"
+          aria-roledescription="slide" aria-label={`${pad(i + 1)} / ${pad(n)}`}>
+          <div class="cs-inner">
+            <div class="cs-face cs-front">
+              <div class="cs-head">
+                <p class="cs-cat" data-i18n={`cases.${c.id}.cardLabel`}>{c.card.label.en}</p>
+                <h3 class="cs-name" data-i18n={`cases.${c.id}.cardTitle`}>{c.card.title.en}</h3>
+              </div>
+              <CaseVisual id={c.id} />
+              <button class="cs-open" type="button" aria-expanded="false" aria-controls={`case-${c.id}-back`}
+                data-name={c.card.title.en}>
+                <span class="cs-open-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="cs-face cs-back" id={`case-${c.id}-back`} inert>
+              <div class="cs-back-scroll">
+                <p class="cs-cat" data-i18n={`cases.${c.id}.label`}>{c.label.en}</p>
+                <h4 class="cs-back-title" data-i18n={`cases.${c.id}.title`}>{c.title.en}</h4>
+                <p class="cs-goal" data-i18n={`cases.${c.id}.goal`}>{c.goal.en}</p>
+
+                <p class="cs-k" data-i18n="xp.did">What I did</p>
+                <ul class="cs-did" data-i18n={`cases.${c.id}.did`}>{c.did.map((d) => <li>{d.en}</li>)}</ul>
+
+                {c.found && (<>
+                  <p class="cs-k" data-i18n="cases.found">What I found</p>
+                  <p class="cs-found" data-i18n={`cases.${c.id}.found`}>{c.found.en}</p>
+                </>)}
+
+                <p class="cs-k" data-i18n="cases.tools">Tools</p>
+                <ul class="cs-tools">{c.tools.map((tl) => <li>{tl}</li>)}</ul>
+
+                {c.ref && (
+                  <p class="cs-ref">
+                    <span class="cs-ref-k">{c.ref.framework ? 'Framework' : 'MITRE ATT&CK'}</span>
+                    <span class="cs-code">{c.ref.code}</span>
+                    <span class="cs-ref-name" data-i18n={`cases.${c.id}.ref`}>{c.ref.name.en}</span>
+                  </p>
+                )}
+              </div>
+              <button class="cs-close" type="button" aria-label="Close details" data-i18n-label="cases.close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

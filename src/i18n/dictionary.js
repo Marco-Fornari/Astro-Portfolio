@@ -1,3 +1,5 @@
+import { caseStrings } from "../data/cases.js";
+
 /* =========================================================
    I18N DICTIONARY — Italian / English
    ========================================================= */
@@ -9,23 +11,22 @@ export const I18N = {
     "hero.role": "Developer · Cybersecurity",
 
     /* ABOUT */
-    "about.kicker": "01 / CHI SONO",
-    "about.role": "Cybersecurity<i></i>IT Infrastructure<i></i>Software Development",
-    "about.lede":
-      "Diplomato ITS in Industrial Software Development con <strong>110 e lode</strong>. Unisco competenze di sviluppo software, <strong>sicurezza informatica</strong> e <strong>intelligenza artificiale</strong> per realizzare soluzioni digitali sicure ed efficienti.",
-    "about.tag1": "Sviluppo",
-    "about.tag2": "Cybersecurity",
-    "about.tag3": "Infrastrutture IT",
+    "about.kicker": "01 CHI SONO",
+    "about.role": "Security Operations<i></i>Email Security<i></i>Sistemi e reti",
+    "about.lede": "Ho iniziato come sviluppatore e mi sono spostato sulla <strong>sicurezza informatica</strong>. Nello stage in Overside ho costruito <strong>Overguard</strong>, una piattaforma contro phishing e frodi via email (BEC) per le piccole imprese: analisi degli header, controllo di SPF, DKIM e DMARC, reputazione di link e domini da feed di threat intelligence. Nei miei laboratori ho analizzato log Linux con Python e Splunk, configurato Active Directory su Windows Server e mappato una rete con Nmap. Uso l'AI ogni giorno come strumento di lavoro, controllando quello che produce e proteggendo i dati. Diplomato ITS con <strong>110 e lode</strong>, formato in Cyber Risk e Data Protection all'Università Politecnica delle Marche, in preparazione per la CEH.",
+    "about.tag1": "Analisi",
+    "about.tag2": "Difesa",
+    "about.tag3": "Automazione",
     "about.goal": "Cosa cerco",
-    "about.role1": "Cybersecurity Specialist",
-    "about.role2": "Cybersecurity Analyst",
-    "about.role3": "Network &amp; System Administrator",
+    "about.role1": "SOC Analyst (L1)",
+    "about.role2": "Cyber Security Analyst",
+    "about.role3": "IT Security Specialist",
     "about.goalText":
       "Cerco attivamente opportunità professionali nella sicurezza informatica e nella gestione delle infrastrutture IT, valorizzando il mio background nello sviluppo software.",
     "about.goalCta": "Contattami",
 
     /* EXPERIENCE */
-    "xp.kicker": "02 / ESPERIENZA — STORIA DI SISTEMA",
+    "xp.kicker": "02 PERCORSO",
     "xp.did": "Cosa ho fatto",
     "xp.learned": "Cosa ho imparato",
     "xp.stack": "Stack",
@@ -34,42 +35,29 @@ export const I18N = {
     "xp.j1.role": "Junior Developer · Security Engineering",
     "xp.j1.desc":
       "Ho sviluppato Overguard, una piattaforma che aiuta le PMI a riconoscere email di phishing e tentativi di frode (Business Email Compromise). È stato anche il mio progetto di tesi ITS.",
-    "xp.j1.points":
-      "<li>Analisi automatica di header, mittente, dominio e link delle email, con estrazione degli indicatori di compromissione (IoC).</li>" +
-      "<li>Punteggio di rischio basato su 6 fonti di threat intelligence (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing, WHOIS), con cache e fallback quando una fonte non risponde.</li>" +
-      "<li>Modulo DLP che controlla i contenuti sensibili nelle email in uscita.</li>" +
-      "<li>Backend .NET 10 con API REST protette da JWT, PostgreSQL e deploy Docker su Linux; estensioni per Chrome e Thunderbird collegate al backend.</li>",
-    "xp.j1.learn":
-      "A progettare un sistema completo, dal database alle estensioni del browser, e a chiedermi da subito cosa può andare storto: una fonte che smette di rispondere, un limite di chiamate API superato, un dato che esce quando non dovrebbe.",
+    "xp.j1.points": "<li>Ho analizzato come le aziende del territorio gestiscono il rischio cyber (ISO 27001, GDPR) per capire quale prodotto proporre.</li>" +
+      "<li>Ho costruito Overguard, piattaforma anti-phishing e anti-BEC per PMI: analisi di header, mittente, dominio e link, con estrazione degli indicatori di compromissione (IoC).</li>" +
+      "<li>Punteggio di rischio da 0 a 10 basato su regole e ispirato al CVSS, con la reputazione da sei fonti di threat intelligence (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing, WHOIS), cache e fallback.</li>" +
+      "<li>Modulo DLP per le email in uscita, estensioni per Chrome e Thunderbird.</li>" +
+      "<li>Backend .NET 10 con API REST protette da JWT, PostgreSQL, Docker su Linux.</li>" +
+      "<li>Testato su email di phishing reali e dataset pubblici per ridurre i falsi positivi. La misura dei risultati (precision, recall) era impostata ma non completata alla fine dello stage.</li>",
+    "xp.j1.learn": "Come si legge un'email sospetta come farebbe un analista, e come si trasforma quel ragionamento in regole automatiche.",
 
     "xp.j2.when": "APR 2025 — GEN 2026",
     "xp.j2.role": "Junior Developer",
     "xp.j2.desc": "Ho lavorato sul portale aziendale, sia lato frontend che backend.",
-    "xp.j2.points":
-      "<li>Pubblicazione dei contenuti automatizzata collegando WordPress e Google Sheets tramite API REST.</li>" +
-      "<li>Gestione del database MySQL, con query SQL per verificare e ripulire i dati.</li>" +
-      "<li>Sviluppo di pagine e funzionalità in HTML, CSS, JavaScript e PHP.</li>",
+    "xp.j2.points": "<li>Automazione del flusso dati tra Google Sheets e il portale aziendale (WordPress REST API).</li>" +
+      "<li>Verifica e pulizia dei dati MySQL con SQL; area riservata con password protette da hashing.</li>",
     "xp.j2.learn":
       "A lavorare su un sistema già in uso, dove ogni modifica tocca dati e contenuti reali.",
 
     /* PROJECTS */
-    "proj.title": "Progetti",
-    "proj.p1.title": "Questo portfolio",
-    "proj.p1.desc":
-      "Il sito che stai leggendo: l'ho costruito partendo dalla sicurezza, non aggiungendola alla fine.",
-    "proj.p1.points":
-      "<li>Sito statico, per ridurre al minimo la superficie d'attacco.</li>" +
-      "<li>Header di sicurezza HTTP (CSP, HSTS, Permissions-Policy) con valutazione A+ su securityheaders.com.</li>" +
-      "<li>Analisi del codice con Semgrep e regole personalizzate, controllo delle dipendenze con npm audit.</li>",
-    "proj.p1.learn":
-      "A mettere in pratica su un progetto mio quello che avevo studiato: hardening, analisi statica e triage dei risultati.",
 
-    /* EDUCATION */
     "edu.title": "Formazione &amp; Certificazioni",
-    "edu.e6.when": "IN CORSO — 2026",
+    "edu.e6.when": "2026 — IN CORSO",
     "edu.e6.org": "Ingegneria Informatica (L-8)",
     "edu.e6.desc": "Laurea triennale online in Ingegneria Informatica.",
-    "edu.e4.when": "IN CORSO — 2026",
+    "edu.e4.when": "2026 — IN CORSO",
     "edu.e4.desc":
       "Preparazione in corso: ethical hacking, vulnerabilità, sicurezza di reti e sistemi.",
     "edu.e1.sub":
@@ -83,8 +71,19 @@ export const I18N = {
     "edu.e5.desc":
       "Laurea triennale: storia e linguaggi del cinema, del teatro e dei media audiovisivi; analisi critica, scrittura e comunicazione.",
 
+    /* CASES */
+    "cases.kicker": "03 CASI DI ANALISI",
+    "cases.headline": "Laboratori e <em>progetti.</em>",
+    "cases.found": "Cosa ho trovato",
+    "cases.tools": "Strumenti",
+    "cases.prev": "Caso precedente",
+    "cases.next": "Caso successivo",
+    "cases.details": "Apri i dettagli",
+    "cases.close": "Chiudi i dettagli",
+    "cases.region": "Casi di analisi",
+
     /* SKILLS */
-    "skills.kicker": "03 / COMPETENZE — STACK",
+    "skills.kicker": "04 COMPETENZE",
     "skills.headline": "Gli strumenti con cui<br><em>analizzo e difendo.</em>",
     "skills.logs": "Monitoraggio e analisi dei log",
     "skills.logs.kw":
@@ -109,7 +108,7 @@ export const I18N = {
       "Clean Architecture · API REST · JWT · Estensioni browser · Automazione via API",
 
     /* CONTACT */
-    "contact.kicker": "04 / CONTATTI",
+    "contact.kicker": "05 CONTATTI",
     "contact.headline":
       "La sicurezza è un processo<br><em> non un prodotto.</em>",
     "contact.cv": "Scarica il CV",
@@ -119,23 +118,22 @@ export const I18N = {
     "hero.role": "Developer · Cybersecurity",
 
     /* ABOUT */
-    "about.kicker": "01 / ABOUT",
-    "about.role": "Cybersecurity<i></i>IT Infrastructure<i></i>Software Development",
-    "about.lede":
-      "ITS graduate in Industrial Software Development with <strong>110/110 cum laude</strong>. I bring together software development, <strong>cybersecurity</strong> and <strong>artificial intelligence</strong> to build digital solutions that are secure and efficient.",
-    "about.tag1": "Development",
-    "about.tag2": "Cybersecurity",
-    "about.tag3": "IT Infrastructure",
+    "about.kicker": "01 ABOUT",
+    "about.role": "Security Operations<i></i>Email Security<i></i>Systems &amp; Networks",
+    "about.lede": "I started as a developer and moved into <strong>cybersecurity</strong>. During my internship at Overside I built <strong>Overguard</strong>, a platform against phishing and business email compromise (BEC) for small businesses: header analysis, SPF, DKIM and DMARC checks, link and domain reputation from threat intelligence feeds. In my labs I analyzed Linux logs with Python and Splunk, set up Active Directory on Windows Server and mapped a network with Nmap. I use AI every day as a work tool, checking what it produces and protecting data. ITS graduate with honours (<strong>110/110 cum laude</strong>), trained in Cyber Risk and Data Protection at Università Politecnica delle Marche, preparing for CEH.",
+    "about.tag1": "Analysis",
+    "about.tag2": "Defense",
+    "about.tag3": "Automation",
     "about.goal": "Looking for",
-    "about.role1": "Cybersecurity Specialist",
-    "about.role2": "Cybersecurity Analyst",
-    "about.role3": "Network &amp; System Administrator",
+    "about.role1": "SOC Analyst (L1)",
+    "about.role2": "Cyber Security Analyst",
+    "about.role3": "IT Security Specialist",
     "about.goalText":
       "I'm actively looking for professional opportunities in cybersecurity and IT infrastructure management, building on my background in software development.",
     "about.goalCta": "Contact me",
 
     /* EXPERIENCE */
-    "xp.kicker": "02 / EXPERIENCE — SYSTEM HISTORY",
+    "xp.kicker": "02 JOURNEY",
     "xp.did": "What I did",
     "xp.learned": "What I learned",
     "xp.stack": "Stack",
@@ -144,42 +142,29 @@ export const I18N = {
     "xp.j1.role": "Junior Developer · Security Engineering",
     "xp.j1.desc":
       "I built Overguard, a platform that helps small businesses spot phishing emails and Business Email Compromise fraud. It was also my ITS thesis project.",
-    "xp.j1.points":
-      "<li>Automated analysis of email headers, sender, domain and links, with extraction of indicators of compromise (IoCs).</li>" +
-      "<li>Risk scoring across 6 threat intelligence sources (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing, WHOIS), with caching and fallback when a source doesn't respond.</li>" +
-      "<li>DLP module that checks outgoing emails for sensitive content.</li>" +
-      "<li>.NET 10 backend with JWT-secured REST APIs, PostgreSQL and Docker deployment on Linux; Chrome and Thunderbird extensions connected to the backend.</li>",
-    "xp.j1.learn":
-      "How to design a complete system, from the database to the browser extensions, and to ask early on what can go wrong: a source that stops responding, an API rate limit, data leaving when it shouldn't.",
+    "xp.j1.points": "<li>Analyzed how local companies manage cyber risk (ISO 27001, GDPR) to decide which product to build.</li>" +
+      "<li>Built Overguard, an anti-phishing and anti-BEC platform for SMBs: analysis of headers, sender, domain and links, with extraction of indicators of compromise (IoC).</li>" +
+      "<li>Rule-based 0–10 risk score inspired by CVSS, using reputation from six threat intelligence sources (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing, WHOIS), with caching and fallback.</li>" +
+      "<li>DLP module for outgoing email, Chrome and Thunderbird extensions.</li>" +
+      "<li>.NET 10 backend with JWT-protected REST APIs, PostgreSQL, Docker on Linux.</li>" +
+      "<li>Tested on real phishing emails and public datasets to reduce false positives. Measuring results (precision, recall) was set up but not completed when the internship ended.</li>",
+    "xp.j1.learn": "How to read a suspicious email like an analyst, and how to turn that reasoning into automated rules.",
 
     "xp.j2.when": "APR 2025 — JAN 2026",
     "xp.j2.role": "Junior Developer",
     "xp.j2.desc": "I worked on the company portal, on both frontend and backend.",
-    "xp.j2.points":
-      "<li>Automated content publishing by connecting WordPress and Google Sheets through REST APIs.</li>" +
-      "<li>Managed the MySQL database, writing SQL queries to verify and clean data.</li>" +
-      "<li>Built pages and features in HTML, CSS, JavaScript and PHP.</li>",
+    "xp.j2.points": "<li>Automated the data flow between Google Sheets and the company portal (WordPress REST API).</li>" +
+      "<li>Validated and cleaned MySQL data with SQL; private area with hashed passwords.</li>",
     "xp.j2.learn":
       "How to work on a live system, where every change touches real data and content.",
 
     /* PROJECTS */
-    "proj.title": "Projects",
-    "proj.p1.title": "This portfolio",
-    "proj.p1.desc":
-      "The site you're reading: I built it with security as the starting point, not an add-on.",
-    "proj.p1.points":
-      "<li>Static site, to keep the attack surface as small as possible.</li>" +
-      "<li>HTTP security headers (CSP, HSTS, Permissions-Policy), rated A+ on securityheaders.com.</li>" +
-      "<li>Code scanning with Semgrep and custom rules, dependency checks with npm audit.</li>",
-    "proj.p1.learn":
-      "To apply what I'd studied to a project of my own: hardening, static analysis and triaging the findings.",
 
-    /* EDUCATION */
     "edu.title": "Education &amp; Certifications",
-    "edu.e6.when": "IN PROGRESS — 2026",
+    "edu.e6.when": "2026 — IN PROGRESS",
     "edu.e6.org": "Computer Engineering (L-8)",
     "edu.e6.desc": "Online bachelor's degree in Computer Engineering.",
-    "edu.e4.when": "IN PROGRESS — 2026",
+    "edu.e4.when": "2026 — IN PROGRESS",
     "edu.e4.desc":
       "Currently preparing: ethical hacking, vulnerabilities, network and system security.",
     "edu.e1.sub":
@@ -193,8 +178,19 @@ export const I18N = {
     "edu.e5.desc":
       "Bachelor's degree: history and languages of film, theatre and audiovisual media; critical analysis, writing and communication.",
 
+    /* CASES */
+    "cases.kicker": "03 ANALYSIS CASES",
+    "cases.headline": "Labs and <em>projects.</em>",
+    "cases.found": "What I found",
+    "cases.tools": "Tools",
+    "cases.prev": "Previous case",
+    "cases.next": "Next case",
+    "cases.details": "Open details",
+    "cases.close": "Close details",
+    "cases.region": "Analysis cases",
+
     /* SKILLS */
-    "skills.kicker": "03 / SKILLS — STACK",
+    "skills.kicker": "04 SKILLS",
     "skills.headline": "The tools I use<br><em>to analyze and defend.</em>",
     "skills.logs": "Monitoring &amp; log analysis",
     "skills.logs.kw":
@@ -219,7 +215,7 @@ export const I18N = {
       "Clean Architecture · REST API · JWT · Browser extensions · API automation",
 
     /* CONTACT */
-    "contact.kicker": "04 / CONTACT",
+    "contact.kicker": "05 CONTACT",
     "contact.headline": "Security is a process<br><em> not a product.</em>",
     "contact.cv": "Download CV",
   },
@@ -228,15 +224,22 @@ export const NAV_I18N = {
   it: {
     home: "HOME",
     about: "CHI SONO",
-    experience: "ESPERIENZA",
+    experience: "PERCORSO",
+    cases: "CASI",
     skills: "COMPETENZE",
     contact: "CONTATTI",
   },
   en: {
     home: "HOME",
     about: "ABOUT",
-    experience: "EXPERIENCE",
+    experience: "JOURNEY",
+    cases: "CASES",
     skills: "SKILLS",
     contact: "CONTACT",
   },
 };
+
+/* testi dei casi di analisi: generati da src/data/cases.js */
+const CASE_STRINGS = caseStrings();
+Object.assign(I18N.it, CASE_STRINGS.it);
+Object.assign(I18N.en, CASE_STRINGS.en);

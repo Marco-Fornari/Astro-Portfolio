@@ -47,13 +47,13 @@ function numOf(route) {
 }
 
 /* etichetta della rotta: il kicker reale della sezione (già tradotto da
-   i18n.js), altrimenti "00 / HOME" ricavato dal link di menu */
+   i18n.js), altrimenti "00 HOME" ricavato dal link di menu */
 function labelOf(route) {
   const sec = document.getElementById(route);
   const k = sec && sec.querySelector(".band-label");
   if (k && k.textContent.trim()) return k.textContent.replace(/\s+/g, " ").trim();
   const a = document.querySelector(`nav a[data-route="${route}"]`);
-  return `${numOf(route)} / ${(a ? a.textContent : route).toUpperCase()}`;
+  return `${numOf(route)} ${(a ? a.textContent : route).toUpperCase()}`;
 }
 
 /* scrive il testo in una riga: split per carattere (effetto pieno) oppure

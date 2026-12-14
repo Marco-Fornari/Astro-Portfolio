@@ -1,176 +1,138 @@
 ---
-// Experience, projects & education — departures board.
-// Jobs read as a line of stops: when/where on the rail (left), what on the right.
+// Journey: experience & education, told through cards.
+// Jobs: two wide cards side by side (period, company, role, what I did / learned, stack).
+// Education: a grid of compact cards with the institution logo.
 import EduLogo from './EduLogo.astro';
 ---
-<section id="experience" class="poster" aria-label="Experience, projects and education">
-  <div class="band"><p class="band-label" data-i18n="xp.kicker">02 / EXPERIENCE — SYSTEM HISTORY</p></div>
+<section id="experience" class="poster" aria-label="Experience and education">
+  <div class="band"><p class="band-label" data-i18n="xp.kicker">02 JOURNEY</p></div>
   <div class="sheet">
     <h2 class="stops">
       <span>Story</span><span>Code</span><span>System</span><span>Security</span>
     </h2>
 
-    <div class="rows">
-      <article class="row job now">
-        <div class="job-meta">
-          <p class="when" data-i18n="xp.j1.when">FEB 2026 — JUL 2026</p>
-          <p class="org">Overside Srl</p>
+    <div class="xp-cards">
+      <article class="xp-card now">
+        <p class="when" data-i18n="xp.j1.when">FEB 2026 — JUL 2026</p>
+        <p class="org">Overside Srl</p>
+        <h4 data-i18n="xp.j1.role">Junior Developer · Security Engineering</h4>
+        <p class="xp-desc" data-i18n="xp.j1.desc">I built Overguard, a platform that helps small businesses spot phishing emails and Business Email Compromise fraud. It was also my ITS thesis project.</p>
+        <div class="xp-sec">
+          <p class="run-label" data-i18n="xp.did">What I did</p>
+          <ul class="points" data-i18n="xp.j1.points">
+            <li>Analyzed how local companies manage cyber risk (ISO 27001, GDPR) to decide which product to build.</li>
+            <li>Built Overguard, an anti-phishing and anti-BEC platform for SMBs: analysis of headers, sender, domain and links, with extraction of indicators of compromise (IoC).</li>
+            <li>Rule-based 0–10 risk score inspired by CVSS, using reputation from six threat intelligence sources (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing, WHOIS), with caching and fallback.</li>
+            <li>DLP module for outgoing email, Chrome and Thunderbird extensions.</li>
+            <li>.NET 10 backend with JWT-protected REST APIs, PostgreSQL, Docker on Linux.</li>
+            <li>Tested on real phishing emails and public datasets to reduce false positives. Measuring results (precision, recall) was set up but not completed when the internship ended.</li>
+          </ul>
         </div>
-        <div class="body">
-          <h4 data-i18n="xp.j1.role">Junior Developer · Security Engineering</h4>
-          <p data-i18n="xp.j1.desc">I built Overguard, a platform that helps small businesses spot phishing emails and Business Email Compromise fraud. It was also my ITS thesis project.</p>
-          <div class="job-detail">
-            <div class="job-did">
-              <p class="run-label" data-i18n="xp.did">What I did</p>
-              <ul class="points" data-i18n="xp.j1.points">
-                <li>Automated analysis of email headers, sender, domain and links, with extraction of indicators of compromise (IoCs).</li>
-                <li>Risk scoring across 6 threat intelligence sources (VirusTotal, AlienVault OTX, URLScan.io, Hybrid Analysis, Google Safe Browsing, WHOIS), with caching and fallback when a source doesn't respond.</li>
-                <li>DLP module that checks outgoing emails for sensitive content.</li>
-                <li>.NET 10 backend with JWT-secured REST APIs, PostgreSQL and Docker deployment on Linux; Chrome and Thunderbird extensions connected to the backend.</li>
-              </ul>
-            </div>
-            <div class="job-learn">
-              <p class="run-label" data-i18n="xp.learned">What I learned</p>
-              <p data-i18n="xp.j1.learn">How to design a complete system, from the database to the browser extensions, and to ask early on what can go wrong: a source that stops responding, an API rate limit, data leaving when it shouldn't.</p>
-            </div>
-          </div>
-          <div class="job-stack">
-            <p class="run-label" data-i18n="xp.stack">Stack</p>
-            <ul class="run">
-              <li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>REST API</li>
-              <li>JWT</li><li>Docker</li><li>Linux</li><li>Git</li>
-            </ul>
-          </div>
+        <div class="xp-sec xp-learn">
+          <p class="run-label" data-i18n="xp.learned">What I learned</p>
+          <p data-i18n="xp.j1.learn">How to read a suspicious email like an analyst, and how to turn that reasoning into automated rules.</p>
+        </div>
+        <div class="xp-sec xp-stack">
+          <p class="run-label" data-i18n="xp.stack">Stack</p>
+          <ul class="run">
+            <li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>REST API</li>
+            <li>JWT</li><li>Docker</li><li>Linux</li><li>Git</li>
+          </ul>
         </div>
       </article>
 
-      <article class="row job">
-        <div class="job-meta">
-          <p class="when" data-i18n="xp.j2.when">APR 2025 — JAN 2026</p>
-          <p class="org">Levante Yachts Srl</p>
+      <article class="xp-card">
+        <p class="when" data-i18n="xp.j2.when">APR 2025 — JAN 2026</p>
+        <p class="org">Levante Yachts Srl</p>
+        <h4 data-i18n="xp.j2.role">Junior Developer</h4>
+        <p class="xp-desc" data-i18n="xp.j2.desc">I worked on the company portal, on both frontend and backend.</p>
+        <div class="xp-sec">
+          <p class="run-label" data-i18n="xp.did">What I did</p>
+          <ul class="points" data-i18n="xp.j2.points">
+            <li>Automated the data flow between Google Sheets and the company portal (WordPress REST API).</li>
+            <li>Validated and cleaned MySQL data with SQL; private area with hashed passwords.</li>
+          </ul>
         </div>
-        <div class="body">
-          <h4 data-i18n="xp.j2.role">Junior Developer</h4>
-          <p data-i18n="xp.j2.desc">I worked on the company portal, on both frontend and backend.</p>
-          <div class="job-detail">
-            <div class="job-did">
-              <p class="run-label" data-i18n="xp.did">What I did</p>
-              <ul class="points" data-i18n="xp.j2.points">
-                <li>Automated content publishing by connecting WordPress and Google Sheets through REST APIs.</li>
-                <li>Managed the MySQL database, writing SQL queries to verify and clean data.</li>
-                <li>Built pages and features in HTML, CSS, JavaScript and PHP.</li>
-              </ul>
-            </div>
-            <div class="job-learn">
-              <p class="run-label" data-i18n="xp.learned">What I learned</p>
-              <p data-i18n="xp.j2.learn">How to work on a live system, where every change touches real data and content.</p>
-            </div>
-          </div>
-          <div class="job-stack">
-            <p class="run-label" data-i18n="xp.stack">Stack</p>
-            <ul class="run">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li>
-              <li>WordPress API</li><li>Google Sheets API</li>
-            </ul>
-          </div>
+        <div class="xp-sec xp-learn">
+          <p class="run-label" data-i18n="xp.learned">What I learned</p>
+          <p data-i18n="xp.j2.learn">How to work on a live system, where every change touches real data and content.</p>
         </div>
-      </article>
-    </div>
-
-    <h3 class="sub-title" data-i18n="proj.title">Projects</h3>
-    <div class="rows">
-      <article class="row job">
-        <div class="job-meta">
-          <p class="when">2026</p>
-          <p class="org">Astro · Netlify</p>
-        </div>
-        <div class="body">
-          <h4 data-i18n="proj.p1.title">This portfolio</h4>
-          <p data-i18n="proj.p1.desc">The site you're reading: I built it with security as the starting point, not an add-on.</p>
-          <div class="job-detail">
-            <div class="job-did">
-              <p class="run-label" data-i18n="xp.did">What I did</p>
-              <ul class="points" data-i18n="proj.p1.points">
-                <li>Static site, to keep the attack surface as small as possible.</li>
-                <li>HTTP security headers (CSP, HSTS, Permissions-Policy), rated A+ on securityheaders.com.</li>
-                <li>Code scanning with Semgrep and custom rules, dependency checks with npm audit.</li>
-              </ul>
-            </div>
-            <div class="job-learn">
-              <p class="run-label" data-i18n="xp.learned">What I learned</p>
-              <p data-i18n="proj.p1.learn">To apply what I'd studied to a project of my own: hardening, static analysis and triaging the findings.</p>
-            </div>
-          </div>
+        <div class="xp-sec xp-stack">
+          <p class="run-label" data-i18n="xp.stack">Stack</p>
+          <ul class="run">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li>
+            <li>WordPress API</li><li>Google Sheets API</li>
+          </ul>
         </div>
       </article>
     </div>
 
     <h3 class="sub-title" data-i18n="edu.title">Education &amp; Certifications</h3>
-    <div class="rows">
-      <article class="row edu">
-        <p class="when" data-i18n="edu.e6.when">IN PROGRESS — 2026</p>
-        <div class="body edu-body">
-          <EduLogo name="mercatorum" mono="UM" />
-          <div class="edu-text">
-          <h4>Università Mercatorum</h4>
-          <p class="org" data-i18n="edu.e6.org">Ingegneria Informatica (L-8)</p>
-          <p data-i18n="edu.e6.desc">Online bachelor's degree in Computer Engineering.</p>
-          </div>
-        </div>
-      </article>
-      <article class="row edu">
-        <p class="when" data-i18n="edu.e4.when">IN PROGRESS — 2026</p>
-        <div class="body edu-body">
+    <div class="edu-cards">
+      <article class="edu-card">
+        <div class="edu-top">
           <EduLogo name="ceh" mono="CEH" />
-          <div class="edu-text">
+          <p class="when" data-i18n="edu.e4.when">2026 — IN PROGRESS</p>
+        </div>
+        <div class="edu-text">
           <h4>CEH — Certified Ethical Hacker</h4>
           <p class="org">EC-Council</p>
           <p data-i18n="edu.e4.desc">Currently preparing: ethical hacking, vulnerabilities, network and system security.</p>
-          </div>
         </div>
       </article>
-      <article class="row edu">
-        <p class="when">2024 — 2026</p>
-        <div class="body edu-body">
-          <EduLogo name="its" mono="ITS" />
-          <div class="edu-text">
-          <h4>ITS Smart Academy</h4>
-          <p class="org" data-i18n="edu.e1.sub">INDUSTRIAL SOFTWARE DEVELOPER<br>EQF LEVEL 5 · 110/110 CUM LAUDE</p>
-          <p data-i18n="edu.e1.desc">Two-year higher technical program in industrial software development.</p>
-          </div>
-        </div>
-      </article>
-      <article class="row edu">
-        <p class="when">2024</p>
-        <div class="body edu-body">
-          <EduLogo name="univpm" mono="UNIVPM" />
-          <div class="edu-text">
-          <h4>Università Politecnica delle Marche</h4>
-          <p class="org">Cyber Risk &amp; Data Protection</p>
-          <p data-i18n="edu.e2.desc">Postgraduate course (25 ECTS): GDPR, risk management, network and software security.</p>
-          </div>
-        </div>
-      </article>
-      <article class="row edu">
-        <p class="when">2024</p>
-        <div class="body edu-body">
+      <article class="edu-card">
+        <div class="edu-top">
           <EduLogo name="google" mono="G" />
-          <div class="edu-text">
+          <p class="when">2024</p>
+        </div>
+        <div class="edu-text">
           <h4>Google Cybersecurity Certificate</h4>
           <p class="org">Foundations &amp; Operations</p>
           <p data-i18n="edu.e3.desc">Python, Linux, SQL, SIEM, IDS, risk assessment, threat identification, security controls.</p>
-          </div>
         </div>
       </article>
-      <article class="row edu">
-        <p class="when">2021</p>
-        <div class="body edu-body">
+      <article class="edu-card">
+        <div class="edu-top">
+          <EduLogo name="univpm" mono="UNIVPM" />
+          <p class="when">2024</p>
+        </div>
+        <div class="edu-text">
+          <h4>Università Politecnica delle Marche</h4>
+          <p class="org">Cyber Risk &amp; Data Protection</p>
+          <p data-i18n="edu.e2.desc">Postgraduate course (25 ECTS): GDPR, risk management, network and software security.</p>
+        </div>
+      </article>
+      <article class="edu-card">
+        <div class="edu-top">
+          <EduLogo name="its" mono="ITS" />
+          <p class="when">2024 — 2026</p>
+        </div>
+        <div class="edu-text">
+          <h4>ITS Smart Academy</h4>
+          <p class="org" data-i18n="edu.e1.sub">INDUSTRIAL SOFTWARE DEVELOPER<br>EQF LEVEL 5 · 110/110 CUM LAUDE</p>
+          <p data-i18n="edu.e1.desc">Two-year higher technical program in industrial software development.</p>
+        </div>
+      </article>
+      <article class="edu-card">
+        <div class="edu-top">
+          <EduLogo name="mercatorum" mono="UM" />
+          <p class="when" data-i18n="edu.e6.when">2026 — IN PROGRESS</p>
+        </div>
+        <div class="edu-text">
+          <h4>Università Mercatorum</h4>
+          <p class="org" data-i18n="edu.e6.org">Ingegneria Informatica (L-8)</p>
+          <p data-i18n="edu.e6.desc">Online bachelor's degree in Computer Engineering.</p>
+        </div>
+      </article>
+      <article class="edu-card">
+        <div class="edu-top">
           <EduLogo name="sapienza" mono="SAPIENZA" />
-          <div class="edu-text">
+          <p class="when">2021</p>
+        </div>
+        <div class="edu-text">
           <h4>Università La Sapienza di Roma</h4>
           <p class="org">Arti e Scienze dello Spettacolo</p>
           <p data-i18n="edu.e5.desc">Bachelor's degree: history and languages of film, theatre and audiovisual media; critical analysis, writing and communication.</p>
-          </div>
         </div>
       </article>
     </div>

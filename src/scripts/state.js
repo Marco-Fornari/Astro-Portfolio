@@ -9,4 +9,4 @@ export const MONO = 'ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monos
 export const view = { W: 0, H: 0, DPR: 1, mobile: false };
 
 /* the narrative chapters, in order */
-export const routes = ["home", "about", "experience", "skills", "contact"];
+export const routes = ["home", "about", "experience", "cases", "skills", "contact"];

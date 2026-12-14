@@ -1,0 +1,121 @@
+---
+// Visual della metà inferiore di ogni card dei casi: piccoli mockup
+// d'interfaccia disegnati in HTML/CSS (nessuna immagine, nessuna richiesta
+// esterna, la CSP non cambia). Sono illustrazioni del lavoro, non screenshot:
+// niente IP reali, niente numeri che non siano nel caso.
+const { id } = Astro.props;
+---
+{id === 'overguard' && (
+  <div class="cv cv-mail" aria-hidden="true">
+    <div class="cv-win">
+      <div class="cv-mail-head">
+        <span class="cv-avatar">UF</span>
+        <div class="cv-mail-from">
+          <b>Ufficio Fatture</b>
+          <span>fatture@pagamenti-verifica.co</span>
+        </div>
+      </div>
+      <p class="cv-mail-subj">Fattura in sospeso — azione richiesta</p>
+      <div class="cv-auth">
+        <span class="bad">SPF fail</span><span class="bad">DKIM none</span><span class="bad">DMARC fail</span>
+      </div>
+      <div class="cv-risk">
+        <span class="cv-risk-score">8.7<small>/10</small></span>
+        <span class="cv-risk-bar"><i style="width:87%"></i></span>
+        <span class="cv-risk-tag">Alto rischio</span>
+      </div>
+    </div>
+  </div>
+)}
+
+{id === 'bruteforce' && (
+  <div class="cv cv-term" aria-hidden="true">
+    <div class="cv-win cv-win--term">
+      <div class="cv-dots"><i></i><i></i><i></i><span>auth.log</span></div>
+      <pre>Failed password for <b>root</b> from <span class="mask">•••.•••.•••.••</span>
+Failed password for <b>root</b> from <span class="mask">•••.•••.•••.••</span>
+Failed password for <b>root</b> from <span class="mask">•••.•••.•••.••</span>
+Invalid user <b>admin</b> from <span class="mask">•••.•••.•••.••</span>
+Failed password for <b>root</b> from <span class="mask">•••.•••.•••.••</span></pre>
+      <div class="cv-alert"><span class="dot"></span>Brute force · root · 2 IP</div>
+    </div>
+  </div>
+)}
+
+{id === 'ad' && (
+  <div class="cv cv-tree" aria-hidden="true">
+    <div class="cv-win">
+      <p class="cv-tree-root"><span class="ico d"></span>lab.local</p>
+      <ul>
+        <li><span class="ico f"></span>Domain Controllers <em>DC01</em></li>
+        <li class="open"><span class="ico f"></span>Users
+          <ul>
+            <li><span class="cv-avatar sm">MR</span>m.rossi</li>
+            <li><span class="cv-avatar sm b">LB</span>l.bianchi</li>
+            <li><span class="cv-avatar sm g">GR</span>Domain Admins</li>
+          </ul>
+        </li>
+        <li><span class="ico f"></span>Computers <em>CLIENT01</em></li>
+      </ul>
+    </div>
+  </div>
+)}
+
+{id === 'nmap' && (
+  <div class="cv cv-term" aria-hidden="true">
+    <div class="cv-win cv-win--term">
+      <div class="cv-dots"><i></i><i></i><i></i><span>nmap</span></div>
+      <pre><span class="dim">$</span> nmap router
+<span class="dim">Not shown: 997 closed ports</span>
+<b>PORT     STATE  SERVICE</b>
+53/tcp   <span class="ok">open</span>   domain
+80/tcp   <span class="ok">open</span>   http
+443/tcp  <span class="ok">open</span>   https</pre>
+    </div>
+  </div>
+)}
+
+{id === 'zap' && (
+  <div class="cv cv-alerts" aria-hidden="true">
+    <div class="cv-win">
+      <p class="cv-alerts-head">Alerts</p>
+      <ul>
+        <li><span class="flag high"></span>SQL Injection<em>High</em></li>
+        <li><span class="flag high"></span>Cross Site Scripting (Reflected)<em>High</em></li>
+      </ul>
+      <p class="cv-scan">Active scan · 100%<span class="cv-risk-bar"><i style="width:100%"></i></span></p>
+    </div>
+  </div>
+)}
+
+{id === 'azure' && (
+  <div class="cv cv-matrix" aria-hidden="true">
+    <div class="cv-win">
+      <p class="cv-matrix-head"><span>Impatto</span><span>NIST CSF · CIS</span></p>
+      <div class="cv-grid">
+        {Array.from({ length: 25 }, (_, i) => {
+          const r = 4 - Math.floor(i / 5), c = i % 5, lvl = r + c;
+          return <i class={lvl >= 6 ? 'h' : lvl >= 4 ? 'm' : 'l'}></i>;
+        })}
+      </div>
+      <p class="cv-matrix-foot">Probabilità</p>
+    </div>
+  </div>
+)}
+
+{id === 'site' && (
+  <div class="cv cv-grade" aria-hidden="true">
+    <div class="cv-win">
+      <div class="cv-grade-row">
+        <span class="cv-grade-badge">A+</span>
+        <div>
+          <b>Security Report</b>
+          <span>securityheaders.com</span>
+        </div>
+      </div>
+      <div class="cv-auth">
+        <span class="good">Content-Security-Policy</span><span class="good">Strict-Transport-Security</span><span class="good">Permissions-Policy</span>
+      </div>
+    </div>
+  </div>
+)}
