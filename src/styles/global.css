@@ -894,7 +894,7 @@ nav a{white-space:nowrap}
 /* Safari/iOS lascia a volte intravedere il fronte attraverso il retro (backface-visibility
    non basta con overflow+raggio+scroll annidato): a metà rotazione, quando le facce sono
    di taglio, nascondo anche con visibility la faccia che non guarda l'utente. */
-.cs-face{transition:visibility 0s linear .4s}
+.cs-face{transition:visibility 0s linear .08s} /* con --ease-out su .8s la card è di taglio (90°) a ~0,08s */
 .cs-back{visibility:hidden}
 .cs-card.is-flipped .cs-back{visibility:visible}
 .cs-card.is-flipped .cs-front{visibility:hidden}
