@@ -891,6 +891,13 @@ nav a{white-space:nowrap}
   box-shadow:0 24px 50px -24px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.07);
 }
 .cs-back{transform:rotateY(180deg)}
+/* Safari/iOS lascia a volte intravedere il fronte attraverso il retro (backface-visibility
+   non basta con overflow+raggio+scroll annidato): a metà rotazione, quando le facce sono
+   di taglio, nascondo anche con visibility la faccia che non guarda l'utente. */
+.cs-face{transition:visibility 0s linear .4s}
+.cs-back{visibility:hidden}
+.cs-card.is-flipped .cs-back{visibility:visible}
+.cs-card.is-flipped .cs-front{visibility:hidden}
 
 .cs-head{position:relative;z-index:1;padding:clamp(26px,2.6vw,36px) 64px 0 clamp(24px,2.4vw,34px)}
 .cs-cat{font-size:clamp(15px,1.25vw,18px);font-weight:400;letter-spacing:-.005em;line-height:1.25;color:var(--ink-2)}
@@ -927,7 +934,7 @@ nav a{white-space:nowrap}
 }
 .cs-back .cs-cat{font-size:13px;padding-right:48px}
 .poster .cs-back-title{
-  margin-top:6px;color:var(--ink);text-transform:none;
+  margin-top:6px;padding-right:48px;color:var(--ink);text-transform:none;
   font-size:clamp(21px,1.8vw,25px);font-weight:700;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;
 }
 .cs-goal{margin-top:10px;font-size:15px;line-height:1.45;color:var(--ink)}
@@ -1047,6 +1054,7 @@ nav a{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
   .cs-inner{transition:none}
+  .cs-face{transition:none}
   .cs-front .cv{transition:none}
   /* niente rotazione: il retro compare al posto del fronte */
   .cs-card.is-flipped .cs-inner{transform:none}
