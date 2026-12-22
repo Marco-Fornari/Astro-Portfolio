@@ -386,7 +386,7 @@ h1{font-weight:700;letter-spacing:-.015em;line-height:.98;text-transform:upperca
   padding:clamp(12px,1.4vw,18px) 0;border-bottom:2px solid var(--paper);
 }
 .seek-roles li > span:nth-child(2){overflow-wrap:anywhere;text-wrap:balance}
-.seek-n{color:hsl(var(--primary));font-size:.66em;font-variant-numeric:tabular-nums;letter-spacing:0}
+.seek-n{color:hsl(3.9 85.6% 42%); /* rosso più scuro: 4,5:1 sul fondo chiaro */font-size:.66em;font-variant-numeric:tabular-nums;letter-spacing:0}
 .seek-arr{width:clamp(26px,2.6vw,36px);height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
 .seek-foot{
   display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;

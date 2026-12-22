@@ -20,13 +20,13 @@ const CHANNELS = [
     d: 'M116 3H12a8.91 8.91 0 00-9 8.8v104.42a8.91 8.91 0 009 8.78h104a8.93 8.93 0 009-8.81V11.77A8.93 8.93 0 00116 3zM39.17 107H21.06V48.73h18.11zm-9-66.21a10.5 10.5 0 1110.49-10.5 10.5 10.5 0 01-10.54 10.48zM107 107H88.89V78.65c0-6.75-.12-15.44-9.41-15.44s-10.87 7.36-10.87 15V107H50.53V48.73h17.36v8h.24c2.42-4.58 8.32-9.41 17.13-9.41C103.6 47.28 107 59.35 107 75z',
   },
   {
-    name: 'CV', val: 'PDF', i18n: 'contact.cv', href: '/Marco_Fornari_CV.pdf', ext: true, cv: true,
+    name: 'CV', val: 'PDF', i18n: 'contact.cvLabel', href: '/Marco_Fornari_CV.pdf', ext: true, cv: true,
     vb: '0 0 24 24',
     d: 'm14 2l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 18V9h-5V4H6v16zm-6-1l-4-4h2.5v-3h3v3H16z',
   },
 ];
 ---
-<section id="contact" class="poster" aria-label="Contact">
+<section id="contact" class="poster" aria-label="Contatti" data-i18n-label="region.contact">
   <div class="band"><p class="band-label" data-i18n="contact.kicker">05 CONTACT</p></div>
   <div class="sheet">
     <h2 class="closing" data-i18n="contact.headline">Let’s build something<br><em>worth understanding.</em></h2>
@@ -36,7 +36,8 @@ const CHANNELS = [
         <li>
           <a class="ct-link" href={c.href}
             {...(c.ext ? { target: '_blank', rel: c.cv ? 'noopener noreferrer' : 'noopener' } : {})}
-            aria-label={`${c.name}: ${c.cv ? 'Download CV (PDF)' : c.val}`}>
+            aria-label={c.cv ? 'CV: scarica il PDF' : `${c.name}: ${c.val}`}
+            data-i18n-label={c.i18n}>
             <svg class="ct-ico" viewBox={c.vb} aria-hidden="true"><path fill="currentColor" d={c.d} /></svg>
             <span class="ct-name">{c.name}</span>
           </a>

@@ -10,7 +10,7 @@ import CaseVisual from './CaseVisual.astro';
 const n = CASES.length;
 const pad = (i) => String(i).padStart(2, '0');
 ---
-<section id="cases" class="poster" aria-label="Analysis cases">
+<section id="cases" class="poster" aria-label="Casi di analisi" data-i18n-label="region.cases">
   <div class="band"><p class="band-label" data-i18n="cases.kicker">03 ANALYSIS CASES</p></div>
   <div class="sheet">
     <div class="cs-intro">
@@ -28,7 +28,7 @@ const pad = (i) => String(i).padStart(2, '0');
     </div>
 
     <div class="cs-track" data-cases tabindex="0" role="region" aria-roledescription="carousel"
-      aria-label="Analysis cases" data-i18n-label="cases.region">
+      aria-label="Schede dei casi" data-i18n-label="cases.region">
       {CASES.map((c, i) => (
         <article class={`cs-card cs-card--${c.id}`} id={`case-${c.id}`} role="group"
           aria-roledescription="slide" aria-label={`${pad(i + 1)} / ${pad(n)}`}>

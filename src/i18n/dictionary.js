@@ -80,7 +80,7 @@ export const I18N = {
     "cases.next": "Caso successivo",
     "cases.details": "Apri i dettagli",
     "cases.close": "Chiudi i dettagli",
-    "cases.region": "Casi di analisi",
+    "cases.region": "Schede dei casi",
 
     /* SKILLS */
     "skills.kicker": "04 COMPETENZE",
@@ -111,7 +111,19 @@ export const I18N = {
     "contact.kicker": "05 CONTATTI",
     "contact.headline":
       "La sicurezza è un processo<br><em> non un prodotto.</em>",
-    "contact.cv": "Scarica il CV",
+    "contact.cvLabel": "CV: scarica il PDF",
+
+    /* ETICHETTE per screen reader (data-i18n-label → aria-label) */
+    "ui.scroll": "Vai alla sezione successiva",
+    "ui.nav": "Menu principale",
+    "ui.lang": "Lingua",
+    "hero.figure": "Figura di spalle in penombra. Scorri o muovi il puntatore per scoprire un secondo livello sotto la superficie.",
+    "region.home": "Introduzione",
+    "region.about": "Chi è Marco Fornari",
+    "region.experience": "Esperienza e formazione",
+    "region.cases": "Casi di analisi",
+    "region.skills": "Competenze",
+    "region.contact": "Contatti",
   },
   en: {
     "hero.title": "<span>DEFEND</span><span>ANALYZE</span><span>PROTECT</span>",
@@ -187,7 +199,7 @@ export const I18N = {
     "cases.next": "Next case",
     "cases.details": "Open details",
     "cases.close": "Close details",
-    "cases.region": "Analysis cases",
+    "cases.region": "Case cards",
 
     /* SKILLS */
     "skills.kicker": "04 SKILLS",
@@ -217,7 +229,19 @@ export const I18N = {
     /* CONTACT */
     "contact.kicker": "05 CONTACT",
     "contact.headline": "Security is a process<br><em> not a product.</em>",
-    "contact.cv": "Download CV",
+    "contact.cvLabel": "CV: download the PDF",
+
+    /* LABELS for screen readers (data-i18n-label → aria-label) */
+    "ui.scroll": "Go to next section",
+    "ui.nav": "Main menu",
+    "ui.lang": "Language",
+    "hero.figure": "Figure seen from behind in low light. Scroll or move the pointer to reveal a second layer beneath the surface.",
+    "region.home": "Introduction",
+    "region.about": "About Marco Fornari",
+    "region.experience": "Experience and education",
+    "region.cases": "Analysis cases",
+    "region.skills": "Skills",
+    "region.contact": "Contact",
   },
 };
 export const NAV_I18N = {

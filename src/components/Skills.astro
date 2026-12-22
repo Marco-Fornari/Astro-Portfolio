@@ -5,11 +5,16 @@
 import { AREAS } from '../data/skills.js';
 
 const svgs = import.meta.glob('../icons/skills/*.svg', { query: '?raw', import: 'default', eager: true });
-const icon = (name) => {
+const icon = (name, scope) => {
   const raw = svgs[`../icons/skills/${name}.svg`];
   if (!raw) throw new Error(`Skills: "${name}.svg" non trovato in src/icons/skills/`);
+  // gli id dei gradienti sono globali nella pagina: senza prefisso due icone con id="a"
+  // si rubano i colori (Rider prendeva il gradiente di PHP)
   return raw
     .replace(/<metadata>[\s\S]*?<\/metadata>/, '')   // manifest C2PA: ~8 KB a icona di HTML inutile
+    .replace(/(\sid=")([^"]+)"/g, `$1${scope}-$2"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${scope}-$1)`)
+    .replace(/(href=")#([^"]+)"/g, `$1#${scope}-$2"`)
     .replace('<svg ', '<svg class="stk-svg" aria-hidden="true" focusable="false" ');
 };
 
@@ -24,7 +29,7 @@ const LABELS = {
   dev: { title: 'Development & automation', kw: 'Clean Architecture · REST API · JWT · Browser extensions · API automation' },
 };
 ---
-<section id="skills" class="poster" aria-label="Skills">
+<section id="skills" class="poster" aria-label="Competenze" data-i18n-label="region.skills">
   <div class="band"><p class="band-label" data-i18n="skills.kicker">04 SKILLS</p></div>
   <div class="sheet">
     <div class="stk-intro">
@@ -45,7 +50,7 @@ const LABELS = {
                   <button class="stk-btn" type="button" data-name={s.name}
                     data-ctx-it={s.ctx.it} data-ctx-en={s.ctx.en} aria-label={`${s.name} — ${s.ctx.en}`}>
                     {s.icon
-                      ? <span class="stk-ico" set:html={icon(s.icon)} />
+                      ? <span class="stk-ico" set:html={icon(s.icon, `${area.id}-${s.icon}`)} />
                       : <span class="stk-ico stk-mono" aria-hidden="true">{s.mono}</span>}
                   </button>
                 </li>

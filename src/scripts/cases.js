@@ -83,13 +83,9 @@ export function initCases() {
     frame = requestAnimationFrame(() => { track.scrollTo({ left: cards[first].offsetLeft }); sync(); });
   });
 
-  /* etichette accessibili nella lingua attiva (i18n.js cambia <html lang>) */
+  /* nome del caso nel bottone "apri"; le altre etichette le traduce i18n.js */
   function syncLabels() {
     const dict = I18N[lang()];
-    section.querySelectorAll("[data-i18n-label]").forEach(el => {
-      const v = dict[el.dataset.i18nLabel];
-      if (v) el.setAttribute("aria-label", v);
-    });
     cards.forEach(card => {
       const name = card.querySelector(".cs-name").textContent.trim();
       card.querySelector(".cs-open").setAttribute("aria-label", `${dict["cases.details"] || "Details"}: ${name}`);

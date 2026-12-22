@@ -18,7 +18,7 @@ const { title = "Marco Fornari · Junior Cyber Security Analyst",
 <body data-route="home">
   <div id="progress" aria-hidden="true"></div>
 
-  <button id="scrollBtn" class="scroll-btn" type="button" aria-label="Scroll to next section">
+  <button id="scrollBtn" class="scroll-btn" type="button" aria-label="Vai alla sezione successiva" data-i18n-label="ui.scroll">
     <span class="mouse" aria-hidden="true">
       <svg viewBox="0 0 26 44">
         <rect x="1.5" y="1.5" width="23" height="41" rx="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -31,7 +31,7 @@ const { title = "Marco Fornari · Junior Cyber Security Analyst",
   </button>
 
   <header>
-    <nav aria-label="Primary">
+    <nav aria-label="Menu principale" data-i18n-label="ui.nav">
       <a href="#home" data-route="home" class="home-link">HOME</a>
       <a href="#about" data-route="about">ABOUT</a>
       <a href="#experience" data-route="experience">JOURNEY</a>
@@ -39,10 +39,10 @@ const { title = "Marco Fornari · Junior Cyber Security Analyst",
       <a href="#skills" data-route="skills">SKILLS</a>
       <a href="#contact" data-route="contact">CONTACT</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button data-lang="it" class="on" type="button">IT</button>
+    <div class="lang" role="group" aria-label="Lingua" data-i18n-label="ui.lang">
+      <button data-lang="it" class="on" type="button" lang="it" aria-label="IT, italiano" aria-pressed="true">IT</button>
       <span aria-hidden="true">/</span>
-      <button data-lang="en" type="button">EN</button>
+      <button data-lang="en" type="button" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
     </div>
   </header>
 
