@@ -1,0 +1,50 @@
+# Controlli automatici: tipi, build e vulnerabilità note delle dipendenze.
+# Partono a ogni pull request, a ogni push su main e ogni lunedì:
+# una vulnerabilità può essere scoperta anche senza modifiche al codice.
+name: Controlli
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+# il workflow legge soltanto il codice, non può modificare il repository
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22.24.0' # la stessa di netlify.toml
+
+# le action sono fissate al commit esatto: un tag può essere spostato, un commit no
+jobs:
+  build:
+    name: Tipi e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build # esegue anche astro check
+
+  audit:
+    name: Vulnerabilità
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # elenca tutto, ma fallisce solo per vulnerabilità alte o critiche
+      - run: npm audit --audit-level=high

@@ -9,4 +9,11 @@ export default defineConfig({
     format: 'directory',
   },
   compressHTML: true,
+  vite: {
+    build: {
+      // mantiene prefissi e media query leggibili anche dai Safari meno recenti:
+      // senza, il build toglie -webkit-backdrop-filter
+      cssTarget: ['chrome105', 'firefox121', 'safari15.4'],
+    },
+  },
 });
