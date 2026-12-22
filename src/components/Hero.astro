@@ -1,5 +1,14 @@
 ---
 // Pinned cinematic opening — portrait (layer 1) + scroll-driven reveal of layer 2
+import { Image } from 'astro:assets';
+import layer1 from '../assets/hero/hero-1.jpg';
+import layer2 from '../assets/hero/hero-2.jpg';
+
+// object-fit:cover su uno schermo alto 100vh: la foto (circa 7:4) è larga almeno 175vh,
+// quindi su un telefono in verticale serve ben più di 100vw
+const sizes = 'max(100vw, 175vh)';
+// qualità 90: sotto questa soglia lo sfondo scuro mostra blocchi di compressione
+const quality = 90;
 ---
 <section id="home" aria-label="Introduzione" data-i18n-label="region.home">
   <div class="hero-sticky">
@@ -7,11 +16,12 @@
          data-i18n-label="hero.figure"
          aria-label="Figura di spalle in penombra. Scorri o muovi il puntatore per scoprire un secondo livello sotto la superficie.">
       <div class="hero-media" id="heroMedia">
-        <img id="imgBase" alt="" src="/hero-1.jpg" width="1344" height="768"
-             fetchpriority="high" decoding="async">
+        <Image id="imgBase" src={layer1} alt="" widths={[960, 1440, 1920, 2688]} sizes={sizes}
+          format="webp" quality={quality} loading="eager" fetchpriority="high" />
         <div class="hero-scan" id="heroScan" aria-hidden="true">
           <div class="hero-scan-in" id="heroScanIn">
-            <img id="imgScan" alt="" src="/hero-2.jpg" width="1652" height="952" decoding="async">
+            <Image id="imgScan" src={layer2} alt="" widths={[960, 1652]} sizes={sizes}
+              format="webp" quality={quality} loading="eager" />
           </div>
           <span class="hero-scan-pct" id="heroScanPct">ANALYSIS 000%</span>
         </div>

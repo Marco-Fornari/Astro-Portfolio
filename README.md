@@ -27,12 +27,15 @@ JavaScript (6 kB gzipped)** for the whole site.
 
 ```
 public/
-  hero-1.jpg              # surface layer
-  hero-2.jpg              # layer revealed under the pointer
+  og.jpg                  # 1200x630 preview for shared links
+  robots.txt
   Marco_Fornari_CV.pdf
 src/
   layouts/Base.astro      # <head>, header/nav, progress bar, script entry
-  pages/index.astro       # assembles the four chapters
+  assets/hero/            # hero layers, resized to WebP at build time
+  pages/index.astro       # assembles the chapters
+  pages/404.astro         # not-found page (IT / EN, no scripts)
+  pages/sitemap.xml.js    # sitemap: add new pages to its list
   components/
     Hero.astro            # pinned opening
     About.astro           # 01 / system profile

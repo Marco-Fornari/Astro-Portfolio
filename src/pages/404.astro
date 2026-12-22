@@ -1,0 +1,42 @@
+---
+// Pagina non trovata. Netlify serve dist/404.html da solo per ogni URL inesistente.
+// Non usa Base.astro: menu e script lavorano sulle sezioni della home, che qui non ci sono.
+import '../styles/global.css';
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pagina non trovata · Marco Fornari</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico?v=4" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=4" />
+</head>
+<body>
+  <main class="nf">
+    <p class="nf-code">404</p>
+    <h1>Pagina non trovata</h1>
+    <p>L’indirizzo non esiste o è stato spostato.</p>
+    <p lang="en" class="nf-en">Page not found. This address doesn’t exist or has moved.</p>
+    <a href="/">Torna alla home <span lang="en">/ Back to home</span></a>
+  </main>
+</body>
+</html>
+
+<style>
+  .nf{
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;
+    max-width:1280px;margin:0 auto;padding:40px var(--pad);
+  }
+  .nf-code{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+  h1{font-size:clamp(34px,7vw,88px);line-height:.95;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+  p{font-size:18px}
+  .nf-en{color:hsl(var(--foreground) / .74)}
+  a{
+    margin-top:16px;padding:14px 22px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;
+    font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:background-color .2s,color .2s;
+  }
+  a:hover,a:focus-visible{background:var(--ink);color:var(--bg)}
+</style>
